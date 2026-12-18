@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Inventory & Warehouse Management System</title>
+
+
+<style>
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f7fb;
+
+    color: #172033;
+
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.container {
+
+    display: flex;
+
+    min-height: 100vh;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+
+    width: 250px;
+
+    background: #172033;
+
+    color: white;
+
+    position: fixed;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    padding: 25px 15px;
+
+}
+
+
+.logo {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    padding: 15px;
+
+    margin-bottom: 25px;
+
+    border-bottom:
+        1px solid #37445c;
+
+}
+
+
+.sidebar button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-bottom: 8px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #b9c4d7;
+
+    text-align: left;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+
+.sidebar button:hover {
+
+    background: #2c3b55;
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+
+    padding: 30px;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+header h1 {
+
+    font-size: 28px;
+
+}
+
+
+header p {
+
+    color: #78859a;
+
+    margin-top: 5px;
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    display: none;
+
+}
+
+
+.page.active {
+
+    display: block;
+
+}
+
+
+/* =====================================================
+   DASHBOARD CARDS
+===================================================== */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid #e3e8f0;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.05);
+
+}
+
+
+.card h3 {
+
+    font-size: 14px;
+
+    color: #78859a;
+
+}
+
+
+.card h2 {
+
+    font-size: 28px;
+
+    margin-top: 10px;
+
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.7fr 1fr;
+
+    gap: 20px;
+
+}
+
+
+/* =====================================================
+   PANEL
+===================================================== */
+
+.panel {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid #e3e8f0;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.05);
+
+    margin-bottom: 20px;
+
+}
+
+
+.panel h2 {
+
+    margin-bottom: 18px;
+
+    font-size: 18px;
+
+}
+
+
+/* =====================================================
+   WORKFLOW
+===================================================== */
+
+.workflow {
+
+    text-align: center;
+
+}
+
+
+.workflow div {
+
+    padding: 14px;
+
+    background: #f7f9fc;
+
+    border:
+        1px solid #e2e7ef;
+
+    border-radius: 8px;
+
+    margin: 8px;
+
+}
+
+
+.workflow span {
+
+    color: #2f6fed;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.pageHeader {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.pageHeader h2 {
+
+    font-size: 24px;
+
+}
+
+
+.pageHeader p {
+
+    color: #7b8798;
+
+    margin-top: 5px;
+
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.primary {
+
+    background: #2f6fed;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.primary:hover {
+
+    background: #245dcc;
+
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form {
+
+    max-width: 700px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 18px;
+
+}
+
+
+.form .primary {
+
+    grid-column:
+        1 / -1;
+
+}
+
+
+label {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color: #59677e;
+
+}
+
+
+input,
+select {
+
+    padding: 11px;
+
+    border:
+        1px solid #d6deea;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: white;
+
+}
+
+
+input:focus,
+select:focus {
+
+    border-color: #2f6fed;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+table {
+
+    width: 100%;
+
+    border-collapse:
+        collapse;
+
+}
+
+
+th,
+td {
+
+    padding: 13px 10px;
+
+    border-bottom:
+        1px solid #edf0f4;
+
+    text-align: left;
+
+    font-size: 13px;
+
+}
+
+
+th {
+
+    background: #fafbfd;
+
+    color: #68758a;
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.normal {
+
+    color: #16814a;
+
+    background: #e7f8ee;
+
+    padding: 5px 9px;
+
+    border-radius: 15px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+.low {
+
+    color: #bb690e;
+
+    background: #fff0df;
+
+    padding: 5px 9px;
+
+    border-radius: 15px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   ALERT
+===================================================== */
+
+.alert {
+
+    background: white;
+
+    border-left:
+        5px solid #f0a33b;
+
+    border-radius: 10px;
+
+    padding: 18px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.alert h3 {
+
+    margin-bottom: 10px;
+
+}
+
+
+.alert p {
+
+    margin: 5px 0;
+
+    color: #657289;
+
+}
+
+
+.reorder {
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: #bd690b;
+
+}
+
+
+/* =====================================================
+   FIFO
+===================================================== */
+
+.fifo-row {
+
+    padding: 12px;
+
+    border-bottom:
+        1px solid #edf0f4;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1000px) {
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media(max-width:700px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+    }
+
+    .container {
+
+        display: block;
+
+    }
+
+    .main {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 18px;
+
+    }
+
+    .cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .form {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .form .primary {
+
+        grid-column: auto;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        📦 InventoryPro
+
+    </div>
+
+
+    <button onclick="showPage('dashboard')">
+
+        🏠 Dashboard
+
+    </button>
+
+
+    <button onclick="showPage('products')">
+
+        📋 Products
+
+    </button>
+
+
+    <button onclick="showPage('stockin')">
+
+        📥 Stock In
+
+    </button>
+
+
+    <button onclick="showPage('stockout')">
+
+        📤 Stock Out / FIFO
+
+    </button>
+
+
+    <button onclick="showPage('batches')">
+
+        🗂 Batches
+
+    </button>
+
+
+    <button onclick="showPage('alerts')">
+
+        ⚠ Reorder Alerts
+
+    </button>
+
+
+    <button onclick="showPage('transactions')">
+
+        🧾 Transactions
+
+    </button>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<header>
+
+    <div>
+
+        <h1 id="pageTitle">
+
+            Dashboard
+
+        </h1>
+
+        <p>
+
+            Inventory & Warehouse Management System
+
+        </p>
+
+    </div>
+
+
+    <div id="date"></div>
+
+</header>
+
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section
+    id="dashboard"
+    class="page active"
+>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+    <h3>
+
+        Total Products
+
+    </h3>
+
+    <h2 id="totalProducts">
+
+        0
+
+    </h2>
+
+</div>
+
+
+<div class="card">
+
+    <h3>
+
+        Total Stock
+
+    </h3>
+
+    <h2 id="totalStock">
+
+        0
+
+    </h2>
+
+</div>
+
+
+<div class="card">
+
+    <h3>
+
+        Low Stock
+
+    </h3>
+
+    <h2 id="lowStock">
+
+        0
+
+    </h2>
+
+</div>
+
+
+<div class="card">
+
+    <h3>
+
+        Transactions
+
+    </h3>
+
+    <h2 id="totalTransactions">
+
+        0
+
+    </h2>
+
+</div>
+
+
+</div>
+
+
+
+<div class="grid">
+
+
+<div class="panel">
+
+    <h2>
+
+        Current Inventory
+
+    </h2>
+
+    <div id="dashboardTable"></div>
+
+</div>
+
+
+
+<div class="panel">
+
+    <h2>
+
+        System Workflow
+
+    </h2>
+
+
+    <div class="workflow">
+
+
+        <div>
+
+            📥 Stock Transaction
+
+        </div>
+
+
+        <span>
+
+            ↓
+
+        </span>
+
+
+        <div>
+
+            🔄 FIFO Allocation
+
+        </div>
+
+
+        <span>
+
+            ↓
+
+        </span>
+
+
+        <div>
+
+            📊 Inventory Update
+
+        </div>
+
+
+        <span>
+
+            ↓
+
+        </span>
+
+
+        <div>
+
+            ⚠ Reorder Evaluation
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<section
+    id="products"
+    class="page"
+>
+
+
+<div class="pageHeader">
+
+
+<div>
+
+    <h2>
+
+        Products
+
+    </h2>
+
+    <p>
+
+        Manage products and reorder levels.
+
+    </p>
+
+</div>
+
+
+<button
+    class="primary"
+    onclick="addProduct()"
+>
+
+    + Add Product
+
+</button>
+
+
+</div>
+
+
+
+<div class="panel">
+
+    <div id="productTable"></div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     STOCK IN
+===================================================== -->
+
+<section
+    id="stockin"
+    class="page"
+>
+
+
+<div class="pageHeader">
+
+
+<div>
+
+    <h2>
+
+        Stock In
+
+    </h2>
+
+    <p>
+
+        Add new inventory batches.
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="panel form">
+
+
+<label>
+
+    Product
+
+
+    <select id="stockProduct">
+
+    </select>
+
+</label>
+
+
+
+<label>
+
+    Batch Number
+
+
+    <input
+        type="text"
+        id="batchNumber"
+        placeholder="Example: LAP-003"
+    >
+
+</label>
+
+
+
+<label>
+
+    Quantity
+
+
+    <input
+        type="number"
+        id="stockQuantity"
+        min="1"
+    >
+
+</label>
+
+
+
+<button
+    class="primary"
+    onclick="stockIn()"
+>
+
+    Add Stock
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     STOCK OUT
+===================================================== -->
+
+<section
+    id="stockout"
+    class="page"
+>
+
+
+<div class="pageHeader">
+
+
+<div>
+
+    <h2>
+
+        Stock Out — FIFO
+
+    </h2>
+
+    <p>
+
+        Oldest inventory batches
+        are issued first.
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="panel form">
+
+
+<label>
+
+    Product
+
+
+    <select id="fifoProduct">
+
+    </select>
+
+</label>
+
+
+
+<label>
+
+    Quantity to Issue
+
+
+    <input
+        type="number"
+        id="issueQuantity"
+        min="1"
+    >
+
+</label>
+
+
+
+<button
+    class="primary"
+    onclick="issueStock()"
+>
+
+    Issue Stock Using FIFO
+
+</button>
+
+
+</div>
+
+
+
+<div
+    class="panel"
+    id="fifoResult"
+    style="display:none;"
+>
+
+
+<h2>
+
+    FIFO Allocation Result
+
+</h2>
+
+
+<div id="fifoOutput"></div>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     BATCHES
+===================================================== -->
+
+<section
+    id="batches"
+    class="page"
+>
+
+
+<div class="pageHeader">
+
+
+<div>
+
+    <h2>
+
+        Inventory Batches
+
+    </h2>
+
+    <p>
+
+        Oldest batches appear first.
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="panel">
+
+    <div id="batchTable"></div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     ALERTS
+===================================================== -->
+
+<section
+    id="alerts"
+    class="page"
+>
+
+
+<div class="pageHeader">
+
+
+<div>
+
+    <h2>
+
+        Low Stock / Reorder Alerts
+
+    </h2>
+
+    <p>
+
+        Products requiring replenishment.
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<div id="alertTable"></div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     TRANSACTIONS
+===================================================== -->
+
+<section
+    id="transactions"
+    class="page"
+>
+
+
+<div class="pageHeader">
+
+
+<div>
+
+    <h2>
+
+        Transaction History
+
+    </h2>
+
+    <p>
+
+        Complete stock transaction history.
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="panel">
+
+    <div id="transactionTable"></div>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   INVENTORY DATA
+===================================================== */
+
+
+let products = [
+
+    {
+        id: 1,
+        name: "Laptop",
+        category: "Electronics",
+        reorderLevel: 20,
+        targetStock: 100
+    },
+
+    {
+        id: 2,
+        name: "Keyboard",
+        category: "Accessories",
+        reorderLevel: 10,
+        targetStock: 50
+    },
+
+    {
+        id: 3,
+        name: "Mouse",
+        category: "Accessories",
+        reorderLevel: 15,
+        targetStock: 60
+    }
+
+];
+
+
+
+/* =====================================================
+   BATCH DATA
+===================================================== */
+
+
+let batches = [
+
+    {
+        id: 1,
+        productId: 1,
+        batchNumber: "LAP-001",
+        quantity: 100,
+        receivedTime: 1
+    },
+
+    {
+        id: 2,
+        productId: 1,
+        batchNumber: "LAP-002",
+        quantity: 150,
+        receivedTime: 2
+    },
+
+    {
+        id: 3,
+        productId: 2,
+        batchNumber: "KEY-001",
+        quantity: 30,
+        receivedTime: 3
+    },
+
+    {
+        id: 4,
+        productId: 3,
+        batchNumber: "MOU-001",
+        quantity: 70,
+        receivedTime: 4
+    }
+
+];
+
+
+
+/* =====================================================
+   TRANSACTION DATA
+===================================================== */
+
+
+let transactions = [
+
+    {
+        id: 1,
+        productId: 1,
+        batchNumber: "LAP-001",
+        type: "STOCK IN",
+        quantity: 100,
+        time: new Date()
+    },
+
+    {
+        id: 2,
+        productId: 1,
+        batchNumber: "LAP-002",
+        type: "STOCK IN",
+        quantity: 150,
+        time: new Date()
+    },
+
+    {
+        id: 3,
+        productId: 2,
+        batchNumber: "KEY-001",
+        type: "STOCK IN",
+        quantity: 30,
+        time: new Date()
+    },
+
+    {
+        id: 4,
+        productId: 3,
+        batchNumber: "MOU-001",
+        type: "STOCK IN",
+        quantity: 70,
+        time: new Date()
+    }
+
+];
+
+
+
+let nextProductId = 4;
+
+let nextBatchId = 5;
+
+let nextTransactionId = 5;
+
+
+
+/* =====================================================
+   FIND PRODUCT
+===================================================== */
+
+
+function findProduct(id) {
+
+    return products.find(
+        product => product.id == id
+    );
+
+}
+
+
+
+/* =====================================================
+   GET TOTAL STOCK
+===================================================== */
+
+
+function getStock(productId) {
+
+    let total = 0;
+
+
+    for (let batch of batches) {
+
+        if (
+            batch.productId ==
+            productId
+        ) {
+
+            total +=
+                batch.quantity;
+
+        }
+
+    }
+
+
+    return total;
+
+}
+
+
+
+/* =====================================================
+   GET BATCHES
+===================================================== */
+
+
+function getProductBatches(productId) {
+
+    return batches
+
+        .filter(
+            batch =>
+                batch.productId ==
+                productId
+        )
+
+        .sort(
+            (a,b) =>
+                a.receivedTime -
+                b.receivedTime
+        );
+
+}
+
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+
+function showPage(pageName) {
+
+
+    document
+        .querySelectorAll(".page")
+        .forEach(
+            page =>
+                page.classList.remove(
+                    "active"
+                )
+        );
+
+
+    document
+        .getElementById(pageName)
+        .classList.add("active");
+
+
+    let titles = {
+
+        dashboard:
+            "Dashboard",
+
+        products:
+            "Products",
+
+        stockin:
+            "Stock In",
+
+        stockout:
+            "Stock Out — FIFO",
+
+        batches:
+            "Inventory Batches",
+
+        alerts:
+            "Reorder Alerts",
+
+        transactions:
+            "Transaction History"
+
+    };
+
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        titles[pageName];
+
+
+    renderAll();
+
+}
+
+
+
+/* =====================================================
+   ADD PRODUCT
+===================================================== */
+
+
+function addProduct() {
+
+
+    let name =
+        prompt(
+            "Enter Product Name:"
+        );
+
+
+    if (!name) {
+
+        return;
+
+    }
+
+
+    let category =
+        prompt(
+            "Enter Category:"
+        );
+
+
+    if (!category) {
+
+        return;
+
+    }
+
+
+    let reorderLevel =
+        Number(
+            prompt(
+                "Enter Reorder Level:"
+            )
+        );
+
+
+    let targetStock =
+        Number(
+            prompt(
+                "Enter Target Stock:"
+            )
+        );
+
+
+    if (
+        reorderLevel < 0 ||
+        targetStock < 0
+    ) {
+
+        alert(
+            "Enter valid values."
+        );
+
+        return;
+
+    }
+
+
+    products.push({
+
+        id:
+            nextProductId++,
+
+        name:
+            name,
+
+        category:
+            category,
+
+        reorderLevel:
+            reorderLevel,
+
+        targetStock:
+            targetStock
+
+    });
+
+
+    alert(
+        "Product added successfully!"
+    );
+
+
+    renderAll();
+
+}
+
+
+
+/* =====================================================
+   STOCK IN
+===================================================== */
+
+
+function stockIn() {
+
+
+    let productId =
+        Number(
+            document
+                .getElementById(
+                    "stockProduct"
+                )
+                .value
+        );
+
+
+    let batchNumber =
+        document
+            .getElementById(
+                "batchNumber"
+            )
+            .value
+            .trim();
+
+
+    let quantity =
+        Number(
+            document
+                .getElementById(
+                    "stockQuantity"
+                )
+                .value
+        );
+
+
+    if (
+        !productId ||
+        !batchNumber ||
+        quantity <= 0
+    ) {
+
+        alert(
+            "Please enter valid stock details."
+        );
+
+        return;
+
+    }
+
+
+    batches.push({
+
+        id:
+            nextBatchId++,
+
+        productId:
+            productId,
+
+        batchNumber:
+            batchNumber,
+
+        quantity:
+            quantity,
+
+        receivedTime:
+            Date.now()
+
+    });
+
+
+    transactions.push({
+
+        id:
+            nextTransactionId++,
+
+        productId:
+            productId,
+
+        batchNumber:
+            batchNumber,
+
+        type:
+            "STOCK IN",
+
+        quantity:
+            quantity,
+
+        time:
+            new Date()
+
+    });
+
+
+    alert(
+        "Stock added successfully!"
+    );
+
+
+    document.getElementById(
+        "batchNumber"
+    ).value = "";
+
+
+    document.getElementById(
+        "stockQuantity"
+    ).value = "";
+
+
+    renderAll();
+
+}
+
+
+
+/* =====================================================
+   FIFO STOCK OUT
+===================================================== */
+
+
+function issueStock() {
+
+
+    let productId =
+        Number(
+            document
+                .getElementById(
+                    "fifoProduct"
+                )
+                .value
+        );
+
+
+    let requested =
+        Number(
+            document
+                .getElementById(
+                    "issueQuantity"
+                )
+                .value
+        );
+
+
+    if (
+        !productId ||
+        requested <= 0
+    ) {
+
+        alert(
+            "Enter valid values."
+        );
+
+        return;
+
+    }
+
+
+    let product =
+        findProduct(
+            productId
+        );
+
+
+    let available =
+        getStock(
+            productId
+        );
+
+
+    if (
+        requested >
+        available
+    ) {
+
+        alert(
+            "Insufficient stock!\n\n" +
+            "Available stock: " +
+            available
+        );
+
+        return;
+
+    }
+
+
+    let remaining =
+        requested;
+
+
+    let allocation = [];
+
+
+    let productBatches =
+        getProductBatches(
+            productId
+        );
+
+
+    /*
+       FIFO ALGORITHM
+
+       First batch
+             ↓
+       Second batch
+             ↓
+       Third batch
+    */
+
+
+    for (
+        let batch of productBatches
+    ) {
+
+
+        if (
+            remaining === 0
+        ) {
+
+            break;
+
+        }
+
+
+        if (
+            batch.quantity <= 0
+        ) {
+
+            continue;
+
+        }
+
+
+        let issue =
+            Math.min(
+                remaining,
+                batch.quantity
+            );
+
+
+        batch.quantity -=
+            issue;
+
+
+        remaining -=
+            issue;
+
+
+        transactions.push({
+
+            id:
+                nextTransactionId++,
+
+            productId:
+                productId,
+
+            batchNumber:
+                batch.batchNumber,
+
+            type:
+                "STOCK OUT",
+
+            quantity:
+                issue,
+
+            time:
+                new Date()
+
+        });
+
+
+        allocation.push({
+
+            batch:
+                batch.batchNumber,
+
+            issued:
+                issue,
+
+            remaining:
+                batch.quantity
+
+        });
+
+    }
+
+
+
+    /* =================================================
+       DISPLAY FIFO RESULT
+    ================================================= */
+
+
+    let output = "";
+
+
+    output +=
+
+        "<p><b>Product:</b> " +
+        product.name +
+        "</p>";
+
+
+    output +=
+
+        "<p><b>Requested:</b> " +
+        requested +
+        " units</p>";
+
+
+    output += "<hr>";
+
+
+    for (
+        let i = 0;
+        i < allocation.length;
+        i++
+    ) {
+
+
+        let a =
+            allocation[i];
+
+
+        output +=
+
+            "<div class='fifo-row'>" +
+
+            (i + 1) +
+
+            ". <b>" +
+
+            a.batch +
+
+            "</b>" +
+
+            " → Issued: " +
+
+            a.issued +
+
+            " units" +
+
+            " → Remaining: " +
+
+            a.remaining +
+
+            " units" +
+
+            "</div>";
+
+    }
+
+
+    let currentStock =
+        getStock(
+            productId
+        );
+
+
+    output +=
+
+        "<p><b>Current Stock:</b> " +
+
+        currentStock +
+
+        " units</p>";
+
+
+
+    /* =================================================
+       REORDER DETECTION
+    ================================================= */
+
+
+    if (
+        currentStock <=
+        product.reorderLevel
+    ) {
+
+
+        let reorderQuantity =
+            product.targetStock -
+            currentStock;
+
+
+        output +=
+
+            "<div class='alert'>" +
+
+            "<h3>⚠ LOW STOCK ALERT</h3>" +
+
+            "<p>Current Stock: " +
+
+            currentStock +
+
+            "</p>" +
+
+            "<p>Reorder Level: " +
+
+            product.reorderLevel +
+
+            "</p>" +
+
+            "<p>Suggested Reorder Quantity:</p>" +
+
+            "<div class='reorder'>" +
+
+            reorderQuantity +
+
+            " units</div>" +
+
+            "</div>";
+
+    }
+
+
+
+    document.getElementById(
+        "fifoOutput"
+    ).innerHTML =
+        output;
+
+
+    document.getElementById(
+        "fifoResult"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "issueQuantity"
+    ).value = "";
+
+
+    renderAll();
+
+}
+
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+
+function renderDashboard() {
+
+
+    let totalProducts =
+        products.length;
+
+
+    let totalStock = 0;
+
+
+    let lowStock = 0;
+
+
+    for (
+        let product of products
+    ) {
+
+
+        let stock =
+            getStock(
+                product.id
+            );
+
+
+        totalStock +=
+            stock;
+
+
+        if (
+            stock <=
+            product.reorderLevel
+        ) {
+
+            lowStock++;
+
+        }
+
+    }
+
+
+    document.getElementById(
+        "totalProducts"
+    ).textContent =
+        totalProducts;
+
+
+    document.getElementById(
+        "totalStock"
+    ).textContent =
+        totalStock;
+
+
+    document.getElementById(
+        "lowStock"
+    ).textContent =
+        lowStock;
+
+
+    document.getElementById(
+        "totalTransactions"
+    ).textContent =
+        transactions.length;
+
+
+
+    let rows = "";
+
+
+    for (
+        let product of products
+    ) {
+
+
+        let stock =
+            getStock(
+                product.id
+            );
+
+
+        let status;
+
+
+        if (
+            stock <=
+            product.reorderLevel
+        ) {
+
+            status =
+                "<span class='low'>" +
+                "LOW STOCK" +
+                "</span>";
+
+        }
+
+        else {
+
+            status =
+                "<span class='normal'>" +
+                "NORMAL" +
+                "</span>";
+
+        }
+
+
+        rows +=
+
+            "<tr>" +
+
+            "<td>" +
+            product.id +
+            "</td>" +
+
+            "<td>" +
+            product.name +
+            "</td>" +
+
+            "<td>" +
+            product.category +
+            "</td>" +
+
+            "<td>" +
+            stock +
+            "</td>" +
+
+            "<td>" +
+            status +
+            "</td>" +
+
+            "</tr>";
+
+    }
+
+
+    document.getElementById(
+        "dashboardTable"
+    ).innerHTML =
+
+        "<table>" +
+
+        "<tr>" +
+
+        "<th>ID</th>" +
+
+        "<th>Product</th>" +
+
+        "<th>Category</th>" +
+
+        "<th>Stock</th>" +
+
+        "<th>Status</th>" +
+
+        "</tr>" +
+
+        rows +
+
+        "</table>";
+
+}
+
+
+
+/* =====================================================
+   PRODUCT TABLE
+===================================================== */
+
+
+function renderProducts() {
+
+
+    let rows = "";
+
+
+    for (
+        let product of products
+    ) {
+
+
+        let stock =
+            getStock(
+                product.id
+            );
+
+
+        let status;
+
+
+        if (
+            stock <=
+            product.reorderLevel
+        ) {
+
+            status =
+                "<span class='low'>" +
+                "REORDER" +
+                "</span>";
+
+        }
+
+        else {
+
+            status =
+                "<span class='normal'>" +
+                "NORMAL" +
+                "</span>";
+
+        }
+
+
+        rows +=
+
+            "<tr>" +
+
+            "<td>" +
+            product.id +
+            "</td>" +
+
+            "<td>" +
+            product.name +
+            "</td>" +
+
+            "<td>" +
+            product.category +
+            "</td>" +
+
+            "<td>" +
+            stock +
+            "</td>" +
+
+            "<td>" +
+            product.reorderLevel +
+            "</td>" +
+
+            "<td>" +
+            product.targetStock +
+            "</td>" +
+
+            "<td>" +
+            status +
+            "</td>" +
+
+            "</tr>";
+
+    }
+
+
+    document.getElementById(
+        "productTable"
+    ).innerHTML =
+
+        "<table>" +
+
+        "<tr>" +
+
+        "<th>ID</th>" +
+        "<th>Product</th>" +
+        "<th>Category</th>" +
+        "<th>Stock</th>" +
+        "<th>Reorder Level</th>" +
+        "<th>Target Stock</th>" +
+        "<th>Status</th>" +
+
+        "</tr>" +
+
+        rows +
+
+        "</table>";
+
+}
+
+
+
+/* =====================================================
+   PRODUCT SELECT BOXES
+===================================================== */
+
+
+function renderProductSelects() {
+
+
+    let options =
+
+        "<option value=''>" +
+
+        "Select Product" +
+
+        "</option>";
+
+
+    for (
+        let product of products
+    ) {
+
+
+        options +=
+
+            "<option value='" +
+
+            product.id +
+
+            "'>" +
+
+            product.name +
+
+            "</option>";
+
+    }
+
+
+    document.getElementById(
+        "stockProduct"
+    ).innerHTML =
+        options;
+
+
+    document.getElementById(
+        "fifoProduct"
+    ).innerHTML =
+        options;
+
+}
+
+
+
+/* =====================================================
+   BATCH TABLE
+===================================================== */
+
+
+function renderBatches() {
+
+
+    let rows = "";
+
+
+    let sorted =
+        batches
+            .slice()
+            .sort(
+                (a,b) =>
+                    a.receivedTime -
+                    b.receivedTime
+            );
+
+
+    for (
+        let batch of sorted
+    ) {
+
+
+        let product =
+            findProduct(
+                batch.productId
+            );
+
+
+        rows +=
+
+            "<tr>" +
+
+            "<td>" +
+            batch.id +
+            "</td>" +
+
+            "<td>" +
+            product.name +
+            "</td>" +
+
+            "<td>" +
+            batch.batchNumber +
+            "</td>" +
+
+            "<td>" +
+            batch.quantity +
+            "</td>" +
+
+            "</tr>";
+
+    }
+
+
+    document.getElementById(
+        "batchTable"
+    ).innerHTML =
+
+        "<table>" +
+
+        "<tr>" +
+
+        "<th>Batch ID</th>" +
+
+        "<th>Product</th>" +
+
+        "<th>Batch Number</th>" +
+
+        "<th>Quantity</th>" +
+
+        "</tr>" +
+
+        rows +
+
+        "</table>";
+
+}
+
+
+
+/* =====================================================
+   REORDER ALERTS
+===================================================== */
+
+
+function renderAlerts() {
+
+
+    let html = "";
+
+
+    for (
+        let product of products
+    ) {
+
+
+        let stock =
+            getStock(
+                product.id
+            );
+
+
+        if (
+            stock <=
+            product.reorderLevel
+        ) {
+
+
+            let reorder =
+                product.targetStock -
+                stock;
+
+
+            html +=
+
+                "<div class='alert'>" +
+
+                "<h3>⚠ " +
+
+                product.name +
+
+                "</h3>" +
+
+                "<p>Current Stock: " +
+
+                stock +
+
+                "</p>" +
+
+                "<p>Reorder Level: " +
+
+                product.reorderLevel +
+
+                "</p>" +
+
+                "<p>Target Stock: " +
+
+                product.targetStock +
+
+                "</p>" +
+
+                "<p>Suggested Reorder Quantity:</p>" +
+
+                "<div class='reorder'>" +
+
+                reorder +
+
+                " units</div>" +
+
+                "</div>";
+
+        }
+
+    }
+
+
+    if (
+        html === ""
+    ) {
+
+        html =
+
+            "<div class='panel'>" +
+
+            "✅ No products require reordering." +
+
+            "</div>";
+
+    }
+
+
+    document.getElementById(
+        "alertTable"
+    ).innerHTML =
+        html;
+
+}
+
+
+
+/* =====================================================
+   TRANSACTION TABLE
+===================================================== */
+
+
+function renderTransactions() {
+
+
+    let rows = "";
+
+
+    let reversed =
+        transactions
+            .slice()
+            .reverse();
+
+
+    for (
+        let transaction of reversed
+    ) {
+
+
+        let product =
+            findProduct(
+                transaction.productId
+            );
+
+
+        rows +=
+
+            "<tr>" +
+
+            "<td>" +
+            transaction.id +
+            "</td>" +
+
+            "<td>" +
+            product.name +
+            "</td>" +
+
+            "<td>" +
+            transaction.batchNumber +
+            "</td>" +
+
+            "<td>" +
+            transaction.type +
+            "</td>" +
+
+            "<td>" +
+            transaction.quantity +
+            "</td>" +
+
+            "<td>" +
+
+            new Date(
+                transaction.time
+            ).toLocaleString() +
+
+            "</td>" +
+
+            "</tr>";
+
+    }
+
+
+    document.getElementById(
+        "transactionTable"
+    ).innerHTML =
+
+        "<table>" +
+
+        "<tr>" +
+
+        "<th>ID</th>" +
+
+        "<th>Product</th>" +
+
+        "<th>Batch</th>" +
+
+        "<th>Type</th>" +
+
+        "<th>Quantity</th>" +
+
+        "<th>Date</th>" +
+
+        "</tr>" +
+
+        rows +
+
+        "</table>";
+
+}
+
+
+
+/* =====================================================
+   RENDER EVERYTHING
+===================================================== */
+
+
+function renderAll() {
+
+    renderDashboard();
+
+    renderProducts();
+
+    renderProductSelects();
+
+    renderBatches();
+
+    renderAlerts();
+
+    renderTransactions();
+
+}
+
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+
+document.getElementById(
+    "date"
+).textContent =
+
+    new Date().toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+
+
+/* =====================================================
+   START APPLICATION
+===================================================== */
+
+
+renderAll();
+
+</script>
+
+
+</body>
+
+</html>
